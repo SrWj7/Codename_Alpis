@@ -1,0 +1,383 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+
+:root{
+    --logo-color: #9D9D9D;
+    --text-color: #D1D5DB;
+    --primary-color: #A30000;
+    --second-color: #0B0B0B;
+    --dark: #1d1e1e;
+    --light: #fff;
+
+}
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'JetBrains Mono';
+}
+nav{
+    width: 92%;
+    max-width: 1200px;
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 16px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 22px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    z-index: 1003;
+    transition: transform 0.4s ease;
+}
+nav.esconder{
+    transform: translate(-50%, -150%);
+}
+.logo{
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--logo-color);
+    letter-spacing: 1px;
+}
+.logo span{
+    color: var(--primary-color);
+}
+.nav-links{
+    display: flex;
+    gap: 35px;
+    list-style: none;
+}
+.nav-links li a{
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 1rem;
+    font-weight: 500;
+    position: relative;
+    transition: 0.3s;
+}
+
+.nav-links li a::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 0%;
+    height: 3px;
+    border-radius: 10px;
+    background: linear-gradient(to right, var(--primary-color), var(--second-color));
+    transition: 0.4s ease;
+}
+.nav-links li a:hover::after{
+    width: 100%;
+}
+.nav-links li a:hover{
+    color: #f1f1f1;
+}
+.menu-btn{
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+.menu-btn span{
+    width: 28px;
+    height: 3px;
+    border-radius: 20px;
+    background: #fff;
+    transition: 0.4s ease;
+}
+.title{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    z-index: -1;
+    font-size: 40px;
+    color: var(--text-color);
+}/**/
+.conteudo{
+    padding: 100px;
+    background-color: var(--dark);
+}
+.conteudo h1{
+    font-size: 3em;
+    margin-bottom: 20px;
+}
+.conteudo p{
+    font-size: 1.5em;
+}
+body{
+    min-height: 100vh;
+    background-image: url('../img/black.jpg');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+}
+section.parallax{
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    
+}
+.onda {
+    width: 100%;
+    height: 100px;
+    position: absolute;
+    bottom: 0;
+    background-image: url(../img/onda.png);
+    background-size: 1000px 100px;
+    filter: brightness(0) saturate(100%) invert(9%) sepia(5%) saturate(500%) hue-rotate(160deg) brightness(91%) contrast(90%);
+    animation: ondaAnimada 5s ease-in-out infinite alternate;
+}
+@keyframes ondaAnimada {
+    0%{
+        transform: translateY(0px);
+    }
+    100%{
+        transform: translateY(20px);
+    }
+}
+#onda1{
+    z-index: 1000;
+    opacity: 1;
+    background-position-x: 400px;
+}
+#onda2{
+    z-index: 999;
+    opacity: 0.5;
+    background-position-x: 300px;
+}
+#onda3{
+    z-index: 998;
+    opacity: 0.2;
+    background-position-x: 200px;
+}
+#onda4{
+    z-index: 997;
+    opacity: 0.8;
+    background-position-x: 100px;
+}
+.carousel{
+    margin: 100px auto;
+    width: 90%;
+    display: flex;
+    overflow-x: hidden;
+}
+.group{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1em;
+    padding-right: 1em;
+    animation: spin 20s infinite linear;
+    flex-shrink: 0;
+}
+.card{
+    flex: 0 0 5em;
+    height: 5em;
+    padding: 1em;
+    font-size: 3rem;
+    border-radius: .2em;
+    text-align: center;
+    align-content: center;
+}
+.card img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+}
+@keyframes spin {
+    from{translate: 0;}
+    to{translate: -100%;}
+}
+@media (max-width: 900px) {
+    nav {
+        padding: 16px 24px;
+    }
+    .menu-btn{
+        display: flex;
+        z-index: 1002;
+    }
+    .nav-links{
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 200px;
+        height: 100vh;
+        background: rgba(15, 15, 15, 0.96);
+        backdrop-filter: blur(25px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 40px;
+        transition: right 0.5s ease;
+    }
+    .nav-links.active{
+        right: 0;
+    }
+    .nav-links li a{
+        font-size: 1.2rem;
+    }
+    .menu-btn.active span:nth-child(1){
+        transform: rotate(45deg) translateY(11px);
+    }
+    .menu-btn.active span:nth-child(2){
+        opacity: 0;
+    }
+    .menu-btn.active span:nth-child(3){
+        transform: rotate(-45deg) translateY(-11px);
+    }
+    /* PARALLAX */
+    .title {
+        padding: 20px;
+        text-align: center;
+    }
+    .title h1 {
+        font-size: 2.5rem;
+        line-height: 1.2;
+    }
+    /* CONTEÚDO */
+    .conteudo {
+        padding: 70px 30px;
+    }
+    .conteudo h1 {
+        font-size: 2.2rem;
+    }
+    .conteudo p {
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+    /* ONDAS */
+    .onda {
+        height: 80px;
+        background-size: 800px 80px;
+    }
+    /* CAROUSEL */
+    .carousel {
+        width: 100%;
+        margin: 70px auto;
+    }
+    .group {
+        gap: 20px;
+        padding-right: 20px;
+    }
+    .card {
+        flex: 0 0 100px;
+        height: 100px;
+        padding: 10px;
+    }
+    .card img {
+        width: 80px;
+        height: 80px;
+    }
+}
+/* CELULARES */
+@media (max-width: 600px) {
+    nav {
+        width: 92%;
+        padding: 12px 18px;
+        border-radius: 18px;
+    }
+    .logo {
+        font-size: 1.3rem;
+    }
+    .nav-links {
+        width: 100%;
+    }
+    /* TÍTULO */
+    .title h1 {
+        font-size: 1.8rem;
+    }
+    /* PARALLAX */
+    section.parallax {
+        height: 100vh;
+    }
+    /* CONTEÚDO */
+    .conteudo {
+        padding: 50px 20px;
+    }
+    .conteudo h1 {
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+    }
+    .conteudo p {
+        font-size: 0.9rem;
+        line-height: 1.7;
+    }
+    /* ONDAS */
+    .onda {
+        height: 60px;
+        background-size: 600px 60px;
+    }
+    #onda1 {
+        background-position-x: 200px;
+    }
+    #onda2 {
+        background-position-x: 150px;
+    }
+    #onda3 {
+        background-position-x: 100px;
+    }
+    #onda4 {
+        background-position-x: 50px;
+    }
+    /* CAROUSEL */
+    .carousel {
+        width: 100%;
+        margin: 50px auto;
+    }
+    .group {
+        gap: 15px;
+        padding-right: 15px;
+    }
+    .card {
+        flex: 0 0 80px;
+        height: 80px;
+        padding: 5px;
+    }
+    .card img {
+        width: 60px;
+        height: 60px;
+    }
+}
+/* CELULARES MUITO PEQUENOS */
+@media (max-width: 400px) {
+    nav {
+        width: 94%;
+    }
+    .logo {
+        font-size: 1.1rem;
+    }
+    .title h1 {
+        font-size: 1.5rem;
+    }
+    .conteudo {
+        padding: 40px 15px;
+    }
+    .conteudo h1 {
+        font-size: 1.5rem;
+    }
+    .conteudo p {
+        font-size: 0.85rem;
+    }
+    .onda {
+        height: 50px;
+        background-size: 500px 50px;
+    }
+    .card {
+        flex: 0 0 70px;
+        height: 70px;
+    }
+    .card img {
+        width: 50px;
+        height: 50px;
+    }
+}
